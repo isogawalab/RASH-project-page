@@ -12,24 +12,22 @@ matching the section layout/conventions used by [isogawalab.github.io/Video-base
    serves the `static/` folder as-is).
 3. Your URL will be `https://<github-username-or-org>.github.io/<repo-name>/`.
 
-## Before sharing the link publicly — remaining TODOs
+Live at: https://isogawalab.github.io/RASH-project-page/
 
-- [ ] **Dataset link**: the "Dataset (RASH)" button and the Dataset section (`#dataset`)
-  currently point to a placeholder. Once RASH is uploaded to its public host (Zenodo /
-  Hugging Face Datasets / institutional storage / etc.), update both to the real URL.
-  The dataset's own README lives at `/mnt/ssd/rin/blender_data_0727/README.md` and
-  should travel with the uploaded data.
-- [ ] **Domain in meta tags**: `index.html` currently assumes the URL
-  `https://isogawalab.github.io/RASH-project-page/` in the Open Graph / Twitter /
-  JSON-LD meta tags (search for `isogawalab.github.io/RASH-project-page` to find every
-  occurrence). Update all of them to match wherever this actually gets deployed —
-  these are what control link-preview rendering (see next step).
-- [ ] **Check the link preview before sharing**: once deployed, paste the live URL into
-  an OGP/link-preview checker (e.g. https://rakko.tools/tools/9/) to confirm the
-  preview shows the actual title/description/teaser image — not leftover template
-  text. (This page was already checked for literal template placeholders like
-  "PAPER_TITLE" / "Lorem ipsum" at write-time — none remain — but a live preview check
-  is still worth doing since it also catches crawler caching issues.)
-- [ ] **Code button**: no "Code" link is included yet since the Blender generation
-  pipeline isn't public. Add one (next to Paper/Supplementary/Dataset/Video) if/when
-  that code is released.
+## Scope
+
+This page currently only covers what's already public: the accepted RHEUM-AI @
+MICCAI 2026 workshop paper, its supplementary material (both via OpenReview), the
+presentation video, and prior award/presentation history. The RASH dataset and the
+Blender generation pipeline are not yet publicly released, so no "Dataset" or "Code"
+links/sections are included — add them back in once those are actually released.
+
+If you do add a Dataset section/button back later: the dataset's own README already
+exists at `/mnt/ssd/rin/blender_data_0727/README.md` and should travel with the
+uploaded data.
+
+## Before changing what's live
+
+If you edit `index.html`, paste the live URL into an OGP/link-preview checker (e.g.
+https://rakko.tools/tools/9/) afterward to confirm the preview still shows the real
+title/description/teaser image.
