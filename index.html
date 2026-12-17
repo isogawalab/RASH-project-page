@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="RASH: Rheumatoid Arthritis Synthetic Hand Dataset for Joint-Level Inflammation Estimation - Rintaro Chiba et al.">
+  <meta name="description" content="RASH is a 110,000-image synthetic hand dataset for RGB-based, joint-level rheumatoid arthritis inflammation screening, paired with a Dual-Path/GNN/CDA detection framework that approaches rheumatologist-level performance.">
+  <meta name="keywords" content="rheumatoid arthritis, synthetic dataset, joint-level classification, domain adaptation, medical imaging, graph neural network, MICCAI, RHEUM-AI">
+  <meta name="author" content="Rintaro Chiba, Shun Kato, Daiki Kitsunai, Yasushi Kondo, Yoshimitsu Aoki, Mariko Isogawa">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Isogawa Lab, Keio University">
+  <meta property="og:title" content="RASH: Rheumatoid Arthritis Synthetic Hand Dataset for Joint-Level Inflammation Estimation">
+  <meta property="og:description" content="RASH is a 110,000-image synthetic hand dataset for RGB-based, joint-level rheumatoid arthritis inflammation screening, paired with a Dual-Path/GNN/CDA detection framework that approaches rheumatologist-level performance.">
+  <!-- TODO: replace with the final GitHub Pages URL once the repo/domain is decided -->
+  <meta property="og:url" content="https://isogawalab.github.io/RASH-project-page/">
+  <meta property="og:image" content="https://isogawalab.github.io/RASH-project-page/static/images/teaser.png">
+  <meta property="og:image:width" content="2498">
+  <meta property="og:image:height" content="1746">
+  <meta property="og:image:alt" content="RASH synthetic hand dataset - diverse skin tones and joint severities">
+  <meta property="article:published_time" content="2026-01-01T00:00:00.000Z">
+  <meta property="article:author" content="Rintaro Chiba">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="rheumatoid arthritis">
+  <meta property="article:tag" content="synthetic data">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RASH: Rheumatoid Arthritis Synthetic Hand Dataset for Joint-Level Inflammation Estimation">
+  <meta name="twitter:description" content="RASH is a 110,000-image synthetic hand dataset for RGB-based, joint-level rheumatoid arthritis inflammation screening, paired with a Dual-Path/GNN/CDA detection framework that approaches rheumatologist-level performance.">
+  <meta name="twitter:image" content="https://isogawalab.github.io/RASH-project-page/static/images/teaser.png">
+  <meta name="twitter:image:alt" content="RASH synthetic hand dataset - diverse skin tones and joint severities">
+
+  <!-- Academic/Research Specific -->
+  <meta name="citation_title" content="RASH: Rheumatoid Arthritis Synthetic Hand Dataset for Joint-Level Inflammation Estimation">
+  <meta name="citation_author" content="Chiba, Rintaro">
+  <meta name="citation_author" content="Kato, Shun">
+  <meta name="citation_author" content="Kitsunai, Daiki">
+  <meta name="citation_author" content="Kondo, Yasushi">
+  <meta name="citation_author" content="Aoki, Yoshimitsu">
+  <meta name="citation_author" content="Isogawa, Mariko">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="RHEUM-AI: First Workshop on Advanced Computational Methods for Rheumatologic Imaging, MICCAI 2026 Satellite Events">
+  <meta name="citation_pdf_url" content="https://openreview.net/pdf?id=LbATV5KdBK">
+
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#2563eb">
+  <meta name="msapplication-TileColor" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+  <link rel="preconnect" href="https://documentcloud.adobe.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <title>RASH: Rheumatoid Arthritis Synthetic Hand Dataset - Chiba et al. | RHEUM-AI @ MICCAI 2026</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
+
+  <!-- Critical CSS -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <!-- Non-critical CSS -->
+  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "RASH: Rheumatoid Arthritis Synthetic Hand Dataset for Joint-Level Inflammation Estimation",
+    "description": "RASH is a 110,000-image synthetic hand dataset for RGB-based, joint-level rheumatoid arthritis inflammation screening, paired with a Dual-Path/GNN/CDA detection framework that approaches rheumatologist-level performance.",
+    "author": [
+      {"@type": "Person", "name": "Rintaro Chiba", "affiliation": {"@type": "Organization", "name": "Faculty of Science and Technology, Keio University"}},
+      {"@type": "Person", "name": "Shun Kato", "affiliation": {"@type": "Organization", "name": "Faculty of Science and Technology, Keio University"}},
+      {"@type": "Person", "name": "Daiki Kitsunai", "affiliation": {"@type": "Organization", "name": "Faculty of Science and Technology, Keio University"}},
+      {"@type": "Person", "name": "Yasushi Kondo", "affiliation": {"@type": "Organization", "name": "School of Medicine, Keio University"}},
+      {"@type": "Person", "name": "Yoshimitsu Aoki", "affiliation": {"@type": "Organization", "name": "Faculty of Science and Technology, Keio University"}},
+      {"@type": "Person", "name": "Mariko Isogawa", "affiliation": {"@type": "Organization", "name": "Faculty of Science and Technology, Keio University"}}
+    ],
+    "datePublished": "2026-01-01",
+    "publisher": {"@type": "Organization", "name": "RHEUM-AI Workshop, MICCAI 2026"},
+    "url": "https://isogawalab.github.io/RASH-project-page/",
+    "image": "https://isogawalab.github.io/RASH-project-page/static/images/teaser.png",
+    "keywords": ["rheumatoid arthritis", "synthetic dataset", "joint-level classification", "domain adaptation", "medical imaging"],
+    "abstract": "Rheumatoid arthritis (RA) is a common autoimmune disease affecting approximately 1% of the population and causing chronic joint pain and swelling. As progressive inflammation can cause irreversible joint damage, early detection and follow-up are essential. Clinical assessment relies on specialist palpation supported by X-ray, MRI, and ultrasonography, which require equipment and expertise, limiting timely evaluation in telemedicine and specialist-scarce settings. RGB image-based screening provides an accessible, low-cost alternative. However, existing methods are limited by scarce, imbalanced joint-level labels, limited joint coverage and inter-joint context, and insufficient modeling of subtle inflammatory cues. This makes them vulnerable to shifts in skin tone, illumination, and acquisition conditions. To address these limitations, we propose a joint-level RA inflammation detection framework. We also construct RASH, a large-scale synthetic image dataset that spans diverse RA appearances across skin tones and disease severities. We integrate adjacency-based inter-joint context across 11 joints, including the wrist, and guide feature learning toward clinically relevant cues while performing domain alignment only within pathology-focused regions. Experiments on a real patient dataset, including cases that are challenging even for expert visual assessment, demonstrate that our method outperforms baseline approaches and approaches expert-level performance under varying imaging conditions.",
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "mainEntity": {"@type": "WebPage", "@id": "https://isogawalab.github.io/RASH-project-page/"},
+    "about": [{"@type": "Thing", "name": "Rheumatoid Arthritis"}, {"@type": "Thing", "name": "Medical Image Analysis"}]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Isogawa Lab, Keio University",
+    "url": "https://isogawalab.github.io/",
+    "logo": "https://isogawalab.github.io/RASH-project-page/static/images/favicon.ico"
+  }
+  </script>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">RASH: Rheumatoid Arthritis Synthetic Hand Dataset<br>for Joint-Level Inflammation Estimation</h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Rintaro Chiba<sup>1</sup>,</span>
+              <span class="author-block">Shun Kato<sup>1</sup>,</span>
+              <span class="author-block">Daiki Kitsunai<sup>1</sup>,</span>
+              <span class="author-block">Yasushi Kondo<sup>2</sup>,</span>
+              <span class="author-block">Yoshimitsu Aoki<sup>1</sup>,</span>
+              <span class="author-block">Mariko Isogawa<sup>1</sup></span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>1</sup>Faculty of Science and Technology, Keio University, Yokohama, Japan</span><br>
+              <span class="author-block"><sup>2</sup>School of Medicine, Keio University, Tokyo, Japan</span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://openreview.net/forum?id=LbATV5KdBK" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://openreview.net/forum?id=LbATV5KdBK" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>Supplementary</span>
+                  </a>
+                </span>
+                <!-- TODO: point this at the dataset's actual public host (Zenodo / Hugging Face Datasets / etc.) once chosen -->
+                <span class="link-block">
+                  <a href="#dataset" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-database"></i></span>
+                    <span>Dataset (RASH)</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#video" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-video"></i></span>
+                    <span>Video</span>
+                  </a>
+                </span>
+                <!-- TODO: add a Code button once the Blender generation pipeline / training code is made public -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaser image -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <img src="static/images/teaser.png" alt="RASH synthetic hands spanning diverse skin tones, rendered around a central 3D hand model with joint inflammation highlighted" loading="eager"/>
+        <h2 class="subtitle has-text-centered">
+          RASH renders RA-like joint swelling and erythema on a controllable 3D hand model across a wide
+          range of skin tones, camera viewpoints, and disease severities — 110,000 joint images in total.
+        </h2>
+      </div>
+    </div>
+  </section>
+  <!-- End teaser image -->
+
+  <!-- Abstract -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Rheumatoid arthritis (RA) is a common autoimmune disease affecting approximately 1% of the
+              population and causing chronic joint pain and swelling. As progressive inflammation can cause
+              irreversible joint damage, early detection and follow-up are essential. Clinical assessment
+              relies on specialist palpation supported by X-ray, MRI, and ultrasonography, which require
+              equipment and expertise, limiting timely evaluation in telemedicine and specialist-scarce
+              settings. RGB image-based screening provides an accessible, low-cost alternative. However,
+              existing methods are limited by scarce, imbalanced joint-level labels, limited joint coverage
+              and inter-joint context, and insufficient modeling of subtle inflammatory cues. This makes
+              them vulnerable to shifts in skin tone, illumination, and acquisition conditions. To address
+              these limitations, we propose a joint-level RA inflammation detection framework. We also
+              construct RASH, a large-scale synthetic image dataset that spans diverse RA appearances
+              across skin tones and disease severities. We integrate adjacency-based inter-joint context
+              across 11 joints, including the wrist, and guide feature learning toward clinically relevant
+              cues while performing domain alignment only within pathology-focused regions. Experiments on
+              a real patient dataset, including cases that are challenging even for expert visual
+              assessment, demonstrate that our method outperforms baseline approaches and approaches
+              expert-level performance under varying imaging conditions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End abstract -->
+
+  <!-- Method -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Method</h2>
+      <div class="content">
+        <img src="static/images/method_architecture.png" alt="Data generation pipeline for RASH and the proposed RGE-LA / Dual-Path / GNN / CDA model architecture" loading="lazy" style="width:100%; height:auto;"/>
+        <p class="has-text-centered"><em>
+          Left: RASH data generation — a controllable 3D hand model renders 11 joints (MCP&times;5, PIP&times;4,
+          thumb IP, wrist) at varying swelling severities and skin tones. Right: the proposed framework —
+          RGE-LA localizes clinically relevant redness/gloss/edge cues; a Morphology&ndash;Pathology Dual-Path
+          network (with CBAM on the pathology branch) disentangles structural shape from lesion appearance;
+          a GNN propagates evidence across anatomically adjacent joints (MCP&ndash;PIP chains); and CAM-guided
+          Domain Alignment (CDA) aligns synthetic-to-real feature statistics only inside pathology-focused
+          regions, reducing negative transfer from acquisition-condition nuisance factors.
+        </em></p>
+        <br>
+        <p>
+          <strong>RGE-LA (Redness&ndash;Gloss&ndash;Edge Lesion Attention).</strong> Three cue-specific branches
+          extract redness, gloss, and edge-change maps and combine them via learned attention into a single
+          localization map highlighting candidate inflammatory regions.
+        </p>
+        <p>
+          <strong>Morphology&ndash;Pathology Dual-Path Network.</strong> A Morphology-Path (no lesion
+          attention) encodes acquisition-invariant joint shape, while a Pathology-Path (modulated by RGE-LA,
+          refined by CBAM) encodes lesion-discriminative appearance. The two embeddings are fused per joint.
+        </p>
+        <p>
+          <strong>Graph Neural Network over joint adjacency.</strong> RA inflammation often co-occurs across
+          adjacent joints, so fused per-joint features are passed through a GNN connecting each finger's MCP
+          to its PIP, with MCPs fully connected to each other, refining each joint's prediction with
+          cross-joint context.
+        </p>
+        <p>
+          <strong>CDA (CAM-guided Domain Alignment).</strong> Rather than globally aligning synthetic and
+          real feature statistics (which can also align nuisance factors like background or lighting), CDA
+          uses a CAM-derived binary mask to restrict CORAL-style covariance alignment to pathology-focused
+          pixels only.
+        </p>
+      </div>
+    </div>
+  </section>
+  <!-- End method -->
+
+  <!-- Key Results -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Key Results</h2>
+
+      <div class="columns is-centered has-text-centered">
+        <div class="column">
+          <p class="title is-2">0.628</p>
+          <p class="subtitle">G-mean on real patients &mdash; statistically indistinguishable from
+            rheumatologists' own visual assessment (p = 0.053)</p>
+        </div>
+        <div class="column">
+          <p class="title is-2">110,000</p>
+          <p class="subtitle">synthetic joint images across 11 joints in RASH &mdash; the first
+            large-scale synthetic RA hand dataset</p>
+        </div>
+        <div class="column">
+          <p class="title is-2">p = 0.038</p>
+          <p class="subtitle">significant improvement over the strongest existing baseline
+            (Pathak et al.) on paired trial-wise G-mean</p>
+        </div>
+      </div>
+
+      <div class="content">
+        <h3 class="title is-4">Comparison with baselines and rheumatologists</h3>
+        <div class="table-container">
+          <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth">
+            <thead>
+              <tr>
+                <th>Method</th><th>Accuracy [%]</th><th>Sensitivity [%]</th><th>Specificity [%]</th><th>F1</th><th>G-mean</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Ours</strong></td><td><strong>66.3</strong></td><td><strong>58.4</strong></td><td>67.7</td><td><strong>0.392</strong></td><td><strong>0.628</strong></td></tr>
+              <tr><td>Kato et al.</td><td>53.6</td><td>46.7</td><td>55.3</td><td>0.281</td><td>0.508</td></tr>
+              <tr><td>Pathak et al.</td><td>63.7</td><td>43.4</td><td>68.3</td><td>0.320</td><td>0.544</td></tr>
+              <tr><td>MobileNetV3-Large</td><td>61.0</td><td>43.1</td><td>64.8</td><td>0.295</td><td>0.529</td></tr>
+              <tr><td>EfficientNet-B0</td><td>62.2</td><td>44.6</td><td>65.9</td><td>0.308</td><td>0.537</td></tr>
+              <tr><td><em>Rheumatologists</em></td><td><em>66.8</em></td><td><em>66.4</em></td><td><em>66.9</em></td><td><em>0.417</em></td><td><em>0.667</em></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          All methods share the same pre-training/fine-tuning protocol, evaluated with patient-level 5-fold
+          cross-validation (repeated 30 trials) on a real, ultrasound-annotated clinical dataset of 75 RA
+          patients (354 positive / 1,474 negative joints), with notoriously low inter-rater agreement among
+          the real examiners (Cohen's &kappa; = 0.161) &mdash; underscoring how challenging the task is even for
+          trained specialists.
+        </p>
+        <h3 class="title is-4">Every component contributes (ablation)</h3>
+        <p>
+          Removing RASH synthetic pre-training causes the largest drop, confirming that it is the main
+          lever against data scarcity and joint-level imbalance. Among the remaining components: removing
+          Balanced MixUp hurts sensitivity under class imbalance; removing RGE-LA weakens subtle-cue
+          modeling; removing Dual-Path or the GNN degrades joint-level stability by discarding inter-joint
+          context; and removing CDA reduces robustness to acquisition-condition variability.
+        </p>
+      </div>
+    </div>
+  </section>
+  <!-- End Key Results -->
+
+  <!-- Dataset -->
+  <section class="section" id="dataset">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">RASH Dataset</h2>
+      <div class="content">
+        <p>
+          RASH contains 110,000 synthetic joint-crop images (11 joints &times; 10,000 rendered hands),
+          each with a continuous severity score and a 4-level discrete severity stage designed to mirror
+          the clinical Gray-Scale (GS) 0&ndash;3 synovitis grading used by sonographers. Joint-wise swelling
+          sampling probabilities are derived from real-world RA joint-involvement rates
+          (Terao et al. 2013, <em>PLoS ONE</em>), and skin tone, camera viewpoint, and lighting are
+          randomized to cover realistic acquisition variability. The dataset contains no real patient data
+          whatsoever &mdash; it is entirely computer-generated.
+        </p>
+        <p>
+          <!-- TODO: replace with the actual hosting link once chosen (Zenodo / Hugging Face Datasets / institutional storage) -->
+          <strong>The dataset download link, full folder layout, label-file schema, and a runnable example
+          loader are documented in the dataset's own README (to be linked here once the dataset is
+          uploaded to its public host).</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+  <!-- End Dataset -->
+
+  <!-- Video Presentation -->
+  <section class="section hero is-light" id="video">
+    <div class="hero-body">
+      <div class="container">
+        <h2 class="title is-3 has-text-centered">Video Presentation</h2>
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <video controls preload="metadata" style="width:100%; height:auto;">
+              <source src="static/videos/presentation.mp4" type="video/mp4">
+              Your browser does not support the video element.
+            </video>
+            <!-- TODO: confirm which MIRU occasion (2025 interactive session or 2026) this recording is from -->
+            <p class="has-text-centered" style="margin-top: 1rem; color: var(--text-secondary);">
+              Presentation recorded at MIRU (the Symposium on Image Recognition and Understanding).
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End Video Presentation -->
+
+  <!-- News -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">News &amp; Related Presentations</h2>
+      <div class="content">
+        <ul>
+          <li><strong>2026/07&ndash;09</strong> &mdash; <em>Virtual-to-Real Pairwise Progression Estimation of
+            Rheumatoid Arthritis Joints from RGB Images</em>, R. Chiba, S. Kato, D. Kitsunai, Y. Kondo,
+            Y. Aoki, M. Isogawa. <a href="https://blog.nus.edu.sg/accas2026/" target="_blank">The 22nd Asian
+            Conference on Computer Aided Surgery (ACCAS 2026)</a>, Singapore (National University of
+            Singapore).</li>
+          <li><strong>2026/07</strong> &mdash; <em>Rheumatoid Arthritis Hand Dataset for Joint-Level
+            Inflammation Estimation</em>, R. Chiba, S. Kato, D. Kitsunai, Y. Kondo, Y. Aoki, M. Isogawa.
+            <a href="https://jamit2026.jamit.jp/" target="_blank">The 45th Annual Conference of the Japanese
+            Society of Medical Imaging Technology (JAMIT 2026)</a>, Nagoya University.<br>
+            <span class="publication-awards"><a href="https://isogawa.ics.keio.ac.jp/news/2026-09-24-jamit-award.html" target="_blank">Conference Encouragement Award</a></span></li>
+          <li><strong>MICCAI 2026</strong> &mdash; <em>RASH: Rheumatoid Arthritis Synthetic Hand Dataset for
+            Joint-Level Inflammation Estimation</em> accepted to <a href="https://rheum-ai.github.io/miccai2026/" target="_blank">RHEUM-AI: First Workshop on Advanced
+            Computational Methods for Rheumatologic Imaging, MICCAI 2026 Satellite Events</a> (Open Access).</li>
+          <li><strong>Rheumatoid Arthritis Hand Dataset for Joint-Level Inflammation Estimation</strong>,
+            R. Chiba, S. Kato, D. Kitsunai, Y. Kondo, Y. Aoki, M. Isogawa. <a href="https://miru-committee.github.io/miru2026/en/" target="_blank">The 29th Symposium on Image
+            Recognition and Understanding (MIRU 2026)</a>.</li>
+          <li><strong>2025/09/28&ndash;30</strong> &mdash; <em>Image-based Joint Inflammation Estimation for
+            Rheumatoid Arthritis with Virtual Hands</em>, R. Chiba, S. Kato, D. Kitsunai, Y. Kondo,
+            S. Saito, Y. Aoki, M. Isogawa. <a href="https://smartconf.jp/content/accas2025" target="_blank">The 21st Asian Conference on Computer-Aided Surgery (ACCAS 2025)</a>,
+            Oral Presentation (OS5-7), Kyushu University, Fukuoka.</li>
+          <li><strong>2025/07</strong> &mdash; <em>Image-based Joint Inflammation Estimation for Rheumatoid
+            Arthritis with Virtual Hands</em>, R. Chiba, S. Kato, D. Kitsunai, Y. Kondo, S. Saito, Y. Aoki,
+            M. Isogawa. <a href="https://cvim.ipsj.or.jp/MIRU2025/" target="_blank">The 28th Symposium on
+            Image Recognition and Understanding (MIRU 2025, IS3-189)</a>, Kyoto.<br>
+            <span class="publication-awards"><a href="https://isogawa.ics.keio.ac.jp/news/2025-08-01-miru.html" target="_blank">MIRU Interactive Presentation Award</a></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!-- End News -->
+
+  <!-- BibTeX -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+          <i class="fas fa-copy"></i>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-code"><code>@inproceedings{chiba2026rash,
+  title     = {{RASH}: Rheumatoid Arthritis Synthetic Hand Dataset for Joint-Level Inflammation Estimation},
+  author    = {Chiba, Rintaro and Kato, Shun and Kitsunai, Daiki and Kondo, Yasushi and Aoki, Yoshimitsu and Isogawa, Mariko},
+  booktitle = {RHEUM-AI: First Workshop on Advanced Computational Methods for Rheumatologic Imaging, MICCAI 2026 Satellite Events},
+  year      = {2026}
+}</code></pre>
+    </div>
+  </section>
+  <!-- End BibTeX -->
+
+  <!-- Acknowledgements -->
+  <section class="section">
+    <div class="container is-max-desktop content has-text-centered">
+      <h2 class="title is-4">Acknowledgements</h2>
+      <p>This work was partially supported by the KGRI Challenge Grant.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>, adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
